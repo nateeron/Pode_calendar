@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f1c19">
+  <meta name="description" content="ปฏิทินวันหยุดประเทศไทย กดค้างเพื่อทำเครื่องหมายออกกำลังกาย">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>ปฏิทินวันหยุด</title>
+  <link rel="icon" href="assets/dumbbell.png">
+  <link rel="apple-touch-icon" href="assets/dumbbell.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <p id="loading" class="loading">กำลังเปิดปฏิทิน…</p>
+    <div id="main" hidden>
+      <header class="top">
+        <div class="top-bar">
+          <p id="eyebrow" class="eyebrow">ปฏิทินวันหยุด</p>
+          <button type="button" id="holiday-tab-toggle" class="icon-btn tab-toggle" aria-expanded="false" aria-controls="holiday-tab" aria-label="แสดงวันหยุด">
+            <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="nav">
+          <button type="button" id="prev" class="icon-btn" aria-label="เดือนก่อนหน้า">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div>
+            <h1 id="month-label">มกราคม</h1>
+            <p id="year-label" class="year">พ.ศ. 2570</p>
+          </div>
+          <button type="button" id="next" class="icon-btn" aria-label="เดือนถัดไป">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="tools">
+          <button type="button" id="today" class="today-btn">วันนี้</button>
+          <p class="count"><strong id="check-count-value">0</strong> Count</p>
+          <button type="button" id="clear-month" class="clear-btn">Clear</button>
+        </div>
+      </header>
+      <p id="banner" class="banner" hidden></p>
+      <div class="calendar-wrap">
+        <div class="weekdays" aria-hidden="true">
+          <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+        </div>
+        <div id="grid" class="grid"></div>
+      </div>
+      <p class="hint">แตะเพื่อใส่เครื่องหมายถูก · กดค้างเพื่อออกกำลังกาย</p>
+      <ul class="legend">
+        <li><i class="swatch public"></i>วันหยุดราชการ</li>
+        <li><i class="swatch substitute"></i>วันหยุดชดเชย</li>
+        <li><svg class="tick sample" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>เครื่องหมายถูก</li>
+        <li><img src="assets/dumbbell.png" alt="">ออกกำลังกาย</li>
+      </ul>
+      <section class="section" aria-labelledby="holiday-heading">
+        <h2 id="holiday-heading">วันหยุดในเดือนนี้ <span id="holiday-count"></span></h2>
+        <ul id="holiday-list"></ul>
+      </section>
+      <section id="exercise-section" class="section" hidden aria-labelledby="exercise-heading">
+        <h2 id="exercise-heading">ออกกำลังกายในเดือนนี้</h2>
+        <ul id="exercise-list" class="chips"></ul>
+      </section>
+      <details class="backup">
+        <summary>ฐานข้อมูล SQLite</summary>
+        <p>บนเว็บจริง เก็บและดึงจากไฟล์ SQLite บนเซิร์ฟเวอร์ผ่าน API — ทุกเครื่องเห็นชุดเดียวกัน ทดสอบบน PC อย่างเดียวใช้ SQLite ในเบราว์เซอร์</p>
+        <div class="backup-actions">
+          <button type="button" id="export-db">ดาวน์โหลดไฟล์</button>
+          <label class="file-btn">นำเข้า
+            <input id="import-db" type="file" accept=".sqlite,.db,application/x-sqlite3,application/octet-stream">
+          </label>
+        </div>
+      </details>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div id="tab-backdrop" class="tab-backdrop" hidden></div>
+  <aside id="holiday-tab" class="holiday-tab" hidden aria-labelledby="holiday-tab-title">
+    <header class="holiday-tab-head">
+      <h2 id="holiday-tab-title">วันหยุด</h2>
+      <p id="holiday-tab-year"></p>
+    </header>
+    <ul id="holiday-tab-list"></ul>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+  <section id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="handle" aria-hidden="true"></div>
+    <p id="sheet-kicker" class="sheet-kicker"></p>
+    <h2 id="sheet-title"></h2>
+    <div id="sheet-body"></div>
+    <button type="button" id="sheet-close" class="sheet-close">ปิด</button>
+  </section>
+  <p id="build-tag" class="build-tag" hidden aria-hidden="true"></p>
+  <script>
+    setTimeout(function () {
+      var loading = document.getElementById("loading");
+      var main = document.getElementById("main");
+      if (loading && main && main.hidden && !loading.hidden) {
+        loading.textContent =
+          "เปิดปฏิทินไม่สำเร็จ — ลองรีเฟรชหรือล้างแคช ถ้ายังไม่ได้ให้อัปเดตเว็บบนเซิร์ฟเวอร์ (deploy/ubuntu.sh)";
+      }
+    }, 18000);
+  </script>
+  <noscript>เปิดใช้ JavaScript เพื่อดูปฏิทิน</noscript>
+  <script src="vendor/sql-wasm.js"></script>
+  <script type="module">
+    import("./app.js").catch((error) => {
+      const loading = document.querySelector("#loading");
+      if (loading) {
+        loading.textContent = `โหลดแอปไม่สำเร็จ: ${error.message}`;
+        loading.hidden = false;
+      }
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

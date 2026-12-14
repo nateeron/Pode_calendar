@@ -1,0 +1,16 @@
+[Unit]
+Description=Pode calendar shared marks
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+Environment=PODE_DB=/var/lib/pode-calendar/pode-calendar.sqlite
+Environment=PORT=1131
+ExecStart=/usr/bin/python3 /var/lib/pode-calendar/api.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

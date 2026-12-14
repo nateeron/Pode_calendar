@@ -1,0 +1,16 @@
+{
+  "name": "ปฏิทินวันหยุด",
+  "short_name": "วันหยุด",
+  "lang": "th",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1f1c19",
+  "theme_color": "#1f1c19",
+  "icons": [
+    {
+      "src": "assets/dumbbell.png?v=20261214160449",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
