@@ -713,13 +713,8 @@ async function loadHolidays() {
 
 function chooseInitialView() {
   const now = new Date();
-  if (now.getFullYear() === holidayYear) {
-    viewYear = now.getFullYear();
-    viewMonth = now.getMonth();
-    return;
-  }
-  viewYear = holidayYear;
-  viewMonth = 0;
+  viewYear = now.getFullYear();
+  viewMonth = now.getMonth();
 }
 
 function bind() {

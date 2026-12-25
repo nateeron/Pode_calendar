@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Point https://pode.cayoshibot.com at the local Nginx port 113.
-set -euo pipefail
+set -eu
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "ใช้คำสั่ง: sudo bash deploy/cloudflare.sh" >&2
@@ -37,6 +37,9 @@ tunnel: ${TUNNEL_ID}
 credentials-file: /etc/cloudflared/${TUNNEL_ID}.json
 
 ingress:
+  - hostname: pode.cayoshibot.com
+    path: /api/.*
+    service: http://127.0.0.1:1131
   - hostname: pode.cayoshibot.com
     service: http://127.0.0.1:113
   - service: http_status:404

@@ -38,6 +38,9 @@ credentials-file: /etc/cloudflared/${TUNNEL_ID}.json
 
 ingress:
   - hostname: pode.cayoshibot.com
+    path: /api/.*
+    service: http://127.0.0.1:1131
+  - hostname: pode.cayoshibot.com
     service: http://127.0.0.1:113
   - service: http_status:404
 EOF

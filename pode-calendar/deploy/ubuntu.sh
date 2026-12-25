@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install the calendar on Ubuntu with Nginx.
-set -euo pipefail
+set -eu
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "ใช้คำสั่ง: sudo bash deploy/ubuntu.sh" >&2
@@ -71,14 +71,20 @@ else:
     print(f"ข้อมูลเดิมยังอยู่ {count} รายการ")
 PY
 
-install -m 644 "$ROOT/deploy/nginx.conf" "$AVAILABLE"
-ln -sfn "$AVAILABLE" "$ENABLED"
-rm -f /etc/nginx/sites-enabled/default
+CONF_D="/etc/nginx/conf.d/pode-calendar-113.conf"
+install -m 644 "$ROOT/deploy/nginx.conf" "$CONF_D"
+rm -f "$ENABLED" /etc/nginx/sites-enabled/default
 
 nginx -t
 systemctl enable nginx
 systemctl reload nginx
 
 echo "Nginx พร้อมที่ http://127.0.0.1:113"
+if curl -sf -H 'Host: pode.cayoshibot.com' "http://127.0.0.1:113/api/marks" | grep -q '"marks"'; then
+  echo "API SQLite พร้อมที่ /api/marks"
+else
+  echo "คำเตือน: /api/marks ยังไม่ตอบ — รัน bash deploy/fix-api.sh" >&2
+  systemctl status pode-api --no-pager || true
+fi
 echo "ต่อไปรัน: sudo bash deploy/cloudflare.sh"
 echo "เปิดที่ https://pode.cayoshibot.com"

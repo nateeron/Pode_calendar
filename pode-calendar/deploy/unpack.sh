@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Replace /root/pode-src with the contents of pode-calendar.zip (no leftover old files).
-set -euo pipefail
+set -eu
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "ใช้คำสั่ง: sudo bash deploy/unpack.sh" >&2

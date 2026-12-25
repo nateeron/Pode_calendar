@@ -5,7 +5,7 @@ import {
   persistDb,
   readMarks,
   toggleAction,
-} from "./db.20261214155028.js";
+} from "./db.20261225105435.js";
 
 function readRows(db) {
   const rows = [];
@@ -66,7 +66,7 @@ const WEEKDAYS = ["อาทิตย์", "จันทร์", "อังค�
 const SHORT_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
 const HOLD_MS = 520;
 const SHARED_POLL_MS = 12_000;
-const BUILD_ID = "20261214155028";
+const BUILD_ID = "20261225105435";
 function assetUrl(path) {
   return BUILD_ID === "0" ? path : `${path}?v=${BUILD_ID}`;
 }
@@ -713,13 +713,8 @@ async function loadHolidays() {
 
 function chooseInitialView() {
   const now = new Date();
-  if (now.getFullYear() === holidayYear) {
-    viewYear = now.getFullYear();
-    viewMonth = now.getMonth();
-    return;
-  }
-  viewYear = holidayYear;
-  viewMonth = 0;
+  viewYear = now.getFullYear();
+  viewMonth = now.getMonth();
 }
 
 function bind() {

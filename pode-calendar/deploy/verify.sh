@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quick checks after deploy (run on the Ubuntu server as root).
-set -euo pipefail
+set -eu
 
 BASE="${1:-http://127.0.0.1:113}"
 echo "ตรวจที่ $BASE"
